@@ -1,0 +1,516 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.wheel-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.wheel {
+    width: var(--wheel-size, 300px); /* 400'den 300'e düşürüldü */
+    height: var(--wheel-size, 300px); /* 400'den 300'e düşürüldü */
+    border-radius: 50%;
+    position: relative;
+    background: conic-gradient(
+        #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, 
+        #feca57, #ff9ff3, #54a0ff, #5f27cd
+    );
+    transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99), 
+                width 0.3s ease, height 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.spin-btn {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.spin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.spin-btn:active {
+    transform: translateY(0);
+}
+
+.pointer {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 40px solid #ff4757;
+    z-index: 5;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.film-input-section, .preset-films {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.film-input-section h3, .preset-films h3 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-size: 1.3rem;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#filmInput {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#filmInput:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+#addFilmBtn {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#addFilmBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.film-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.film-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    margin: 5px 0;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.film-item .remove-btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.preset-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+.preset-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.preset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Letterboxd Bölümü Stilleri */
+.letterboxd-section {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+
+.letterboxd-section h3 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.letterboxd-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.letterboxd-options {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.letterboxd-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #555;
+}
+
+.letterboxd-options input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #667eea;
+}
+
+#importWatchlistBtn {
+    background: linear-gradient(45deg, #00b020, #008f1a);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+#importWatchlistBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+#importWatchlistBtn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.letterboxd-status {
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 500;
+    min-height: 20px;
+}
+
+.letterboxd-status.loading {
+    background: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+}
+
+.letterboxd-status.success {
+    background: #e8f5e8;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+}
+
+.letterboxd-status.error {
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+}
+
+.result {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.result h2 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.selected-film {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #667eea;
+    padding: 20px;
+    background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    border: 3px solid #667eea;
+}
+
+/* Arama Linkleri Stilleri */
+.search-link {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    border: 2px solid transparent;
+}
+
+.search-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.google-search {
+    background: linear-gradient(45deg, #4285f4, #34a853);
+    color: white;
+}
+
+.google-search:hover {
+    border-color: #4285f4;
+}
+
+.imdb-search {
+    background: linear-gradient(45deg, #f5c518, #f3c200);
+    color: #000;
+}
+
+.imdb-search:hover {
+    border-color: #f5c518;
+}
+
+.letterboxd-search {
+    background: linear-gradient(45deg, #00b020, #008f1a);
+    color: white;
+}
+
+.letterboxd-search:hover {
+    border-color: #00b020;
+}
+
+/* Film başlığı hover efekti */
+.selected-film div[onclick] {
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.selected-film div[onclick]:hover {
+    background: rgba(102, 126, 234, 0.1);
+    transform: scale(1.02);
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: white;
+    opacity: 0.8;
+}
+
+/* Film dilimleri için stil */
+.film-slice {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: 100% 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 10px;
+    word-wrap: break-word;
+    hyphens: auto;
+    line-height: 1.2;
+}
+
+/* Responsive tasarım */
+@media (max-width: 768px) {
+    .wheel {
+        width: calc(var(--wheel-size, 300px) * 0.8) !important; /* 0.75'ten 0.8'e çıkarıldı */
+        height: calc(var(--wheel-size, 300px) * 0.8) !important; /* 0.75'ten 0.8'e çıkarıldı */
+        max-width: 280px; /* 300'den 280'e düşürüldü */
+        max-height: 280px; /* 300'den 280'e düşürüldü */
+    }
+    
+    .controls {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
+    .letterboxd-options {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    /* Mobilde arama linklerini dikey sırala */
+    .selected-film .search-link {
+        display: block;
+        margin: 10px auto;
+        max-width: 200px;
+        text-align: center;
+    }
+    
+    /* Film dilimi font boyutunu mobilde küçült */
+    .film-slice {
+        font-size: 0.7rem !important;
+        padding: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .wheel {
+        width: calc(var(--wheel-size, 300px) * 0.7) !important; /* 0.6'dan 0.7'ye çıkarıldı */
+        height: calc(var(--wheel-size, 300px) * 0.7) !important; /* 0.6'dan 0.7'ye çıkarıldı */
+        max-width: 220px; /* 250'den 220'ye düşürüldü */
+        max-height: 220px; /* 250'den 220'ye düşürüldü */
+    }
+    
+    .spin-btn {
+        padding: 15px 30px;
+        font-size: 1rem;
+    }
+    
+    .preset-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .letterboxd-inputs .input-group {
+        flex-direction: column;
+    }
+    
+    /* Küçük ekranlarda film başlığını küçült */
+    .selected-film div[onclick] {
+        font-size: 1.8rem !important;
+        padding: 8px;
+    }
+    
+    /* Arama linklerini daha kompakt yap */
+    .search-link {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+        margin: 5px auto;
+    }
+    
+    /* Film dilimi font boyutunu çok küçük ekranlarda daha da küçült */
+    .film-slice {
+        font-size: 0.6rem !important;
+        padding: 3px;
+    }
+    
+    /* Header'ı mobilde küçült */
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    header p {
+        font-size: 1rem;
+    }
+}
+
+/* Çok küçük ekranlar için ek optimizasyon */
+@media (max-width: 360px) {
+    .wheel {
+        width: 180px !important; /* 200'den 180'e düşürüldü */
+        height: 180px !important; /* 200'den 180'e düşürüldü */
+    }
+    
+    .film-slice {
+        font-size: 0.5rem !important;
+        padding: 2px;
+    }
+    
+    .container {
+        padding: 5px;
+    }
+    
+    .controls, .letterboxd-section, .result {
+        padding: 20px;
+    }
+}

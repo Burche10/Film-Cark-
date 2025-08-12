@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Çarkı - Rastgele Film Seçici</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Film Çarkı</h1>
+            <p>Hangi filmi izleyeceğine karar veremiyor musun? Çarkı çevir ve şansını dene!</p>
+            <div class="mobile-tips" style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; font-size: 0.9rem;">
+                📱 <strong>Mobil İpucu:</strong> Çarkı parmağınızla çevirebilirsiniz!
+            </div>
+        </header>
+
+        <main>
+            <div class="wheel-container">
+                <div class="wheel" id="wheel">
+                    <!-- Film seçenekleri buraya dinamik olarak eklenecek -->
+                </div>
+                <div class="wheel-center">
+                    <button class="spin-btn" id="spinBtn">Çarkı Çevir!</button>
+                </div>
+                <div class="pointer"></div>
+            </div>
+
+            <div class="controls">
+                <div class="film-input-section">
+                    <h3>Film Ekle/Çıkar</h3>
+                    <div class="input-group">
+                        <input type="text" id="filmInput" placeholder="Film adını yazın...">
+                        <button id="addFilmBtn">Ekle</button>
+                    </div>
+                    <div class="film-list" id="filmList">
+                        <!-- Mevcut filmler burada listelenecek -->
+                    </div>
+                </div>
+
+                <div class="preset-films">
+                    <h3>Hızlı Film Ekle</h3>
+                    <div class="preset-buttons">
+                        <button class="preset-btn" data-film="Inception">Inception</button>
+                        <button class="preset-btn" data-film="The Matrix">The Matrix</button>
+                        <button class="preset-btn" data-film="Interstellar">Interstellar</button>
+                        <button class="preset-btn" data-film="Pulp Fiction">Pulp Fiction</button>
+                        <button class="preset-btn" data-film="Fight Club">Fight Club</button>
+                        <button class="preset-btn" data-film="The Godfather">The Godfather</button>
+                        <button class="preset-btn" data-film="Forrest Gump">Forrest Gump</button>
+                        <button class="preset-btn" data-film="Titanic">Titanic</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Letterboxd Entegrasyonu -->
+            <div class="letterboxd-section">
+                <h3>📚 Letterboxd'dan Film Ekle</h3>
+                <div class="letterboxd-inputs">
+                    <div class="input-group">
+                        <input type="text" id="letterboxdUsername" placeholder="Letterboxd kullanıcı adınız...">
+                        <button id="importWatchlistBtn">İzleme Listesini İçe Aktar</button>
+                    </div>
+                    <div class="letterboxd-options">
+                        <label>
+                            <input type="checkbox" id="includeWatched" checked>
+                            İzlenen filmleri dahil et
+                        </label>
+                        <label>
+                            <input type="checkbox" id="includeWatchlist" checked>
+                            İzleme listesini dahil et
+                        </label>
+                    </div>
+                    <div class="letterboxd-status" id="letterboxdStatus">
+                        <!-- Durum mesajları burada gösterilecek -->
+                    </div>
+                    <div class="debug-info" style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 8px; font-size: 0.9rem; color: #666;">
+                        <strong>Debug:</strong> Tarayıcı konsolunu açın (F12) ve detaylı bilgileri görün.
+                    </div>
+                </div>
+            </div>
+
+            <div class="result" id="result">
+                <h2>Sonuç</h2>
+                <div class="selected-film" id="selectedFilm">
+                    Henüz çark çevrilmedi
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>🎭 Film çarkı ile rastgele film seçimi yapın!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
